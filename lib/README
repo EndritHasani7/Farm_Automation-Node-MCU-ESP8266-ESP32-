@@ -1,0 +1,276 @@
+ESP32 + ESP8266 (ESP-NOW) with OLED Display & Excel Data Logging
+
+📌 Project Overview
+
+This project is a wireless farm automation monitoring system built using:
+
+ESP32 as a sensor node
+
+ESP8266 (NodeMCU) as a display & gateway node
+
+ESP-NOW for low-latency wireless communication
+
+OLED display for real-time visualization
+
+Python scripts for data logging, processing, and Excel graph generation
+
+The system collects environmental sensor data and:
+
+Displays it live on an OLED
+
+Logs it to CSV via serial
+
+Converts it into a formatted Excel file with aligned graphs
+
+🧱 System Architecture
+[ Sensors ] → ESP32 (Sensor Node)
+                  │
+                  │ ESP-NOW (WiFi channel 1)
+                  ▼
+            ESP8266 (Display Node)
+              ├── OLED Display
+              └── USB Serial → PC
+                              ├── CSV Logging
+                              └── Excel + Charts
+
+🔧 Hardware Components
+Sensor Node (ESP32)
+
+ESP32-WROOM
+
+NTC Temperature Sensor (voltage divider, 5V supply)
+
+Water / Soil Moisture Sensor (analog)
+
+Flame Sensor (digital)
+
+Hall Effect Sensor (digital + interrupt)
+
+Display Node (ESP8266)
+
+NodeMCU ESP8266
+
+OLED Display (SSD1306, I²C)
+
+USB connection to PC (COM port)
+
+📚 Software Stack
+🔹 Embedded (PlatformIO / Arduino)
+Frameworks & Cores
+
+Arduino Framework
+
+ESP32 Core
+
+ESP8266 Core
+
+Libraries (installed via lib_deps)
+
+Adafruit GFX Library
+
+Adafruit SSD1306
+
+Built-in Headers
+
+Arduino.h
+
+Wire.h
+
+math.h
+
+WiFi.h, esp_now.h, esp_wifi.h
+
+🔹 PC Side (Python)
+Python Version
+
+Python 3.12
+
+Installed Packages
+pyserial
+xlsxwriter
+
+
+pyserial
+
+Reads serial data from ESP8266
+
+xlsxwriter
+
+Generates Excel files
+
+Creates reliable XY (scatter) charts
+
+Applies formatting (borders, bold headers)
+
+Standard Python Libraries Used
+
+csv
+
+sys
+
+math
+
+pathlib
+
+datetime
+
+📁 Project Structure
+Farm_automation_Node_MCU/
+│
+├── src/
+│   ├── sensor_node.cpp        # ESP32 sensor node
+│   └── display_node.cpp       # ESP8266 display node
+│
+├── tools/
+│   ├── log_to_csv.py          # Serial → CSV logger
+│   └── csv_to_xlsx.py         # CSV → Excel + charts
+│
+├── csv_data/
+│   ├── sensors.csv            # Raw logged data
+│   └── sensors.xlsx           # Processed Excel file
+│
+├── .venv/                     # Python virtual environment
+├── platformio.ini
+└── README.md
+
+📡 Communication
+
+Protocol: ESP-NOW
+
+WiFi Mode: Station (STA)
+
+Channel: 1
+
+Data Packet Includes:
+
+Timestamp (millis)
+
+Temperature (°C)
+
+Water raw ADC value
+
+Flame digital state
+
+Hall digital state
+
+Hall toggle counter
+
+🖥️ OLED Display (ESP8266)
+
+The display shows:
+
+Temperature (°C)
+
+NTC voltage
+
+Water percentage
+
+Flame state (Yes / No)
+
+Hall state (High / Low)
+
+Data is updated every 500 ms.
+
+🧾 Data Logging Workflow (IMPORTANT)
+✅ Correct Usage Sequence
+
+1️⃣ Power the ESP32 sensor node
+(USB charger or power bank)
+
+2️⃣ Connect ESP8266 display node to PC
+(e.g. COM6)
+
+3️⃣ Ensure PlatformIO Serial Monitor is CLOSED
+
+4️⃣ Start logging
+
+python tools/log_to_csv.py COM6
+
+
+5️⃣ Let it run (data is collected every 500 ms)
+
+6️⃣ Stop logging
+
+Ctrl + C
+
+
+7️⃣ Generate Excel file
+
+python tools/csv_to_xlsx.py csv_data\sensors.csv
+
+
+8️⃣ Open Excel
+
+start csv_data\sensors.xlsx
+
+📊 Excel Output & Graphs
+Table Features
+
+Bold header row
+
+Full cell borders (“All Borders” style)
+
+Clean numeric formatting
+
+Monotonic time axis (fixes ESP restarts)
+
+Charts (XY Scatter)
+Sensor	X-Axis	Y-Axis Range
+Temperature	Time (s)	15 – 50 °C
+Water	Time (s)	0 – 100 %
+Hall	Time (s)	0 – 1
+Flame	Time (s)	0 – 1
+
+Constant line width
+
+No marker clutter
+
+Identical chart sizes
+
+Fully aligned time axis
+
+🛠️ Key Engineering Solutions
+
+Monotonic time reconstruction
+Fixes millis() reset after ESP reboot
+
+ESP-NOW
+No router, low latency
+
+xlsxwriter instead of openpyxl
+Reliable chart rendering
+
+Virtual environment (.venv)
+Clean Python dependency management
+
+📦 Python Requirements
+
+Create a requirements.txt:
+
+pyserial
+xlsxwriter
+
+
+Install with:
+
+pip install -r requirements.txt
+
+🚀 Future Improvements (Optional)
+
+Live plotting with matplotlib
+
+Timestamped Excel files per run
+
+Automatic logging duration
+
+Sensor calibration curves
+
+Multiple Excel sheets
+
+PDF report export
+
+👤 Author
+
+Endrit Hasani
+Embedded Systems & Automation Project
+ESP32 · ESP8266 · Python · Data Visualization

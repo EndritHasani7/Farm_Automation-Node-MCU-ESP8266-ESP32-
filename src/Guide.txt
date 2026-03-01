@@ -1,0 +1,14 @@
+Power ESP32 
+Connect ESP8266 (COM6)
+❌ Serial Monitor OFF
+
+⏹ delete your previous data before running new excel file: del csv_data\sensors.csv
+
+▶ log_to_csv.py       python tools/log_to_csv.py COM6
+
+⏹ Ctrl+C              Stop logging
+
+▶ csv_to_xlsx.py     python tools/csv_to_xlsx.py csv_data\sensors.csv
+
+▶ start Excel        csv_data\sensors.xlsx
+
